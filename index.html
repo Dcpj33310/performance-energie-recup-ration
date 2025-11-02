@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quel complément LR vous convient ? – David Jacquemet</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --color-bg: #eceaea;
+    --color-text: #252D3B;
+    --color-secondary: #252D3B;
+    --color-accent: #C0B068;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  .hero {
+    background: var(--color-secondary);
+    padding: 3rem 0;
+    border-bottom: 4px solid var(--color-accent);
+    color: rgb(255, 255, 255);
+  }
+
+  .btn-primary {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .btn-primary:hover {
+    background-color: #1c222d;
+    border-color: #1c222d;
+  }
+
+  .btn-secondary {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    background-image: none !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+
+  .card-product, .card-review {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.325);
+    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    border: none;
+  }
+
+  .card-product:hover, .card-review:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 1.2rem;
+  }
+
+  .result-product-img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    display: block;
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+
+  .quiz-section, .result-section {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    color: var(--color-secondary);
+  }
+
+  #result-content .card-body {
+    text-align: left !important;
+    padding: 0 1.2rem 1.5rem;
+  }
+
+  #result-content .card-title {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+    text-align: center !important;
+  }
+
+  #result-content .text-muted.text-center {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    margin-bottom: 1.25rem;
+  }
+
+  #result-content ul {
+    padding-left: 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  #result-content p:not(.text-muted):not(.small) {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #333;
+    margin-bottom: 1.25rem;
+  }
+
+  #result-content .btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 10px;
+  }
+
+  #result-content .text-muted.small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.5;
+    text-align: center !important;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .section-title {
+    margin: 2.5rem 0 1.5rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 1.8rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+    }
+    .quiz-section, .result-section {
+      padding: 1.5rem;
+    }
+  }
+
+  .section-bg-light {
+    background-color: #ffffff;
+    padding: 3rem 0;
+  }
+
+  .section-divider {
+    position: relative;
+    margin-bottom: 3rem;
+  }
+  .section-divider::before {
+    content: "";
+    display: block;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    margin: 0 auto 3rem;
+    width: 120px;
+  }
+
+  .section-white {
+    background-color: #eceaea;
+    padding: 3rem 0;
+  }
+
+  .section-accent-light {
+    background-color: #ffffff;
+    padding: 3rem 0;
+  }
+
+.step-number {
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.text-primary-custom {
+  color: var(--color-secondary) !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">🌿 Quel complément LR pour maximiser votre vitalité et votre performance ?</h1>
+    <p class="lead" style="color: var(--color-accent);">Découvrez notre gamme et trouvez votre allié idéal en 3 questions.</p>
+  </div>
+</section>
+
+<!-- Présentation des produits -->
+<section class="section-bg-light section-divider">
+  <div class="container">
+  <h2 class="section-title">Découvrez la gamme LR LIFETAKT</h2>
+  <div class="row g-4">
+    <!-- Mind Master Gold -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80940-4/mind_master_mind_master_formula_gold.jpg" 
+             alt="Mind Master Formula Gold" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">🧠 Mind Master Formula Gold</h5>
+          <p class="text-muted small">Énergie, clarté mentale & protection contre le stress oxydatif</p>
+          <ul class="small mb-3">
+            <li>100% vegan</li>
+            <li>Vitamine E (100% NRV) : protège contre le stress oxydatif</li>
+            <li>Vitamine B12 (100% NRV) + Fer (30% NRV) : réduisent fatigue</li>
+            <li>Vitamine D (300% NRV) : ossature & muscles</li>
+            <li>Certifié SGS INSTITUT FRESENIUS</li>
+            <li>Goût fruité (orange sanguine, melon, citron)</li>
+          </ul>
+          <a  href="https://shop.lrworld.com/product/fr/fr/mind_master_mind_master_formula_gold.html?productAlias=80940-4&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D"  target="_blank"  class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Night Master -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/81110-98/night_master.jpg" 
+             alt="Night Master" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">🌙 Night Master</h5>
+          <p class="text-muted small">Triple effet : s'endormir vite, dormir profondément, se réveiller en forme</p>
+          <ul class="small mb-3">
+            <li>Safran (0,8%) + Houblon (0,7%) + L-tryptophane</li>
+            <li>Sans sucre, sans dépendance, sans gluten, sans lactose</li>
+            <li>Végétalien</li>
+            <li>30 sticks – goût cerise</li>
+            <li>Peut être bu après brossage des dents</li>
+          </ul>
+          <a href="https://shop.lrworld.com/product/fr/fr/night_master.html?productAlias=81110-98&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" target="_blank" class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mind Master Red -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80950-604/lr_lifetakt_mind_master_formula_red.jpg" 
+             alt="Mind Master Formula Red" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">🧃 Mind Master Formula Red</h5>
+          <p class="text-muted small">Protection antioxydante puissante au jus de raisin noir</p>
+          <ul class="small mb-3">
+            <li>Extrait de pépins de raisin + resvératrol + thé vert</li>
+            <li>Aloe vera (36%)</li>
+            <li>Vitamine E : protection contre stress oxydatif</li>
+            <li>Certifié SGS INSTITUT FRESENIUS</li>
+            <li>Goût fruité de raisin (légèrement amer)</li>
+          </ul>
+          <a href="https://shop.lrworld.com/product/fr/fr/lr_lifetakt_mind_master_formula_red.html?productAlias=80950-604&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" target="_blank" class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mind Master Green -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80900-604/lr_lifetakt_mind_master_formula_green.jpg" 
+             alt="Mind Master Formula Green" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">🍃 Mind Master Formula Green</h5>
+          <p class="text-muted small">Le classique vert – énergie durable au thé vert & chlorophylle</p>
+          <ul class="small mb-3">
+            <li>Thé vert + renouée (resvératrol) + chlorophylle</li>
+            <li>Aloe vera (36%)</li>
+            <li>Idéal pour étudiants & sportifs</li>
+            <li>Certifié SGS INSTITUT FRESENIUS</li>
+            <li>Goût frais légèrement amer</li>
+          </ul>
+          <a href="https://shop.lrworld.com/product/fr/fr/lr_lifetakt_mind_master_formula_green.html?productAlias=80900-604&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" target="_blank" class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mind Master Extreme -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80980-398/mind_master_extreme.jpg" 
+             alt="Mind Master Extreme" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">⚡ Mind Master Extreme</h5>
+          <p class="text-muted small">Coup de boost express – sans eau, format stick pratique</p>
+          <ul class="small mb-3">
+            <li>80 mg de caféine naturelle (guarana)</li>
+            <li>Vitamines B6, B12, thiamine + Taurine + BCAA</li>
+            <li>14 sticks à emporter – Sans sucre</li>
+            <li>⚠️ Déconseillé aux enfants, femmes enceintes/allaitantes</li>
+          </ul>
+          <a href="https://shop.lrworld.com/product/fr/fr/mind_master_extreme.html?productAlias=80980-398&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" target="_blank" class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Super Omega -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-product h-100">
+        <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80338-699/capsules_super_omega.jpg" 
+             alt="Capsules Super Omega" class="product-img">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">❤️ Capsules Super Omega</h5>
+          <p class="text-muted small">Oméga-3 pour cœur & cerveau – pêche durable</p>
+          <ul class="small mb-3">
+            <li>1260 mg d'oméga-3/jour (630 mg EPA + 420 mg DHA)</li>
+            <li>Huile de poisson + huile d'onagre + β-glucanes d'orge</li>
+            <li>Pêche durable (Friend of the Sea)</li>
+            <li>60 gélules</li>
+            <li>⚠️ Contient du gluten</li>
+          </ul>
+          <a href="https://shop.lrworld.com/product/fr/fr/capsules_super_omega.html?productAlias=80338-699&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" target="_blank" class="btn btn-sm btn-secondary mt-auto">Accéder à la boutique</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Avis clients -->
+<section class="section-white section-divider">
+  <div class="container">
+  <h2 class="section-title">Ce que disent les utilisateurs</h2>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-review h-100">
+        <div class="card-body">
+          <p class="mb-2">« Mind Master Gold m'a redonné de l'énergie sans nervosité. Je le bois tous les matins ! »</p>
+          <small class="text-muted">– Sophie, 38 ans, Bordeaux</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-review h-100">
+        <div class="card-body">
+          <p class="mb-2">« Night Master a changé ma vie ! Je dors enfin comme un bébé. »</p>
+          <small class="text-muted">– Marc, 45 ans, Toulouse</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-review h-100">
+        <div class="card-body">
+          <p class="mb-2">« En tant qu'étudiante, Formula Green est mon allié anti-fatigue. »</p>
+          <small class="text-muted">– Léa, 22 ans, Lyon</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="text-center mt-3 small text-muted">
+    *Les avis sont basés sur des retours réels de clients LR, adaptés pour illustrer les bénéfices ressentis.
+  </p>
+  </div>
+</section>
+
+<!-- Notre engagement LR -->
+<section class="section-accent-light section-divider">
+  <div class="container">
+  <h2 class="section-title">Notre engagement LR</h2>
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <p class="mb-3">
+            Chez LR Health & Beauty, la qualité ne se négocie pas. Tous les produits <strong>Mind Master</strong> sont formulés avec des ingrédients premium comme l'<strong>Aloe Vera Barbadensis Miller cultivé de manière contrôlée</strong>, et subissent des contrôles rigoureux.
+          </p>
+          <p class="mb-0">
+            Le label <strong>SGS INSTITUT FRESENIUS</strong> — l'un des plus exigeants au monde — certifie non seulement la qualité des matières premières, mais aussi celle du produit fini, grâce à des <strong>achats-tests cachés</strong> réguliers. C'est cette transparence et cet engagement qui font la force de LR depuis plus de 40 ans.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Comment commander -->
+<section class="section-white section-divider">
+  <div class="container">
+  <h2 class="text-center mb-5 mt-5 section-title">Comment commander votre complément LifeTakt ?</h2>
+  <div class="row">
+    <div class="col-md-6 col-lg-3 mb-4">
+      <div class="text-center">
+        <div class="step-number">1</div>
+        <h3 class="h5" style="color: var(--color-secondary); margin-top: 1rem;">Cliquez sur "Commander"</h3>
+        <p class="text-muted small">Vous serez redirigé vers ma boutique LR officielle</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+      <div class="text-center">
+        <div class="step-number">2</div>
+        <h3 class="h5" style="color: var(--color-secondary); margin-top: 1rem;">Créez votre compte</h3>
+        <p class="text-muted small">Simple et rapide sur la plateforme LR</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+      <div class="text-center">
+        <div class="step-number">3</div>
+        <h3 class="h5" style="color: var(--color-secondary); margin-top: 1rem;">Passez commande</h3>
+        <p class="text-muted small">Paiement 100% sécurisé</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+      <div class="text-center">
+        <div class="step-number">4</div>
+        <h3 class="h5" style="color: var(--color-secondary); margin-top: 1rem;">Recevez vos produits</h3>
+        <p class="text-muted small">Livraison directe chez vous</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="text-center mt-4">
+    <a href="https://shop.lrworld.com/cms/FR/fr/bien-%C3%AAtre/sp%C3%A9cialistes/performance_%C3%A9nergie_r%C3%A9cup%C3%A9ration/performance_%C3%A9nergie_r%C3%A9cup%C3%A9ration.html?casrnc=cddfe&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+       target="_blank" 
+       class="btn btn-primary btn-lg px-5 py-3" 
+       style="font-size: 1.2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(192, 176, 104, 0.3);">
+      🛒 Accéder à la boutique LR
+    </a>
+    <p class="text-muted small mt-3 mb-0">
+      ✨ Découvrez toute la gamme Performance, Énergie & Récupération
+    </p>
+  </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-accent-light section-divider">
+  <div class="container">
+  <h2 class="section-title">Questions Fréquentes</h2>
+  <div class="accordion" id="faqAccordion">
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+          Les produits Mind Master sont-ils vegan ?
+        </button>
+      </h3>
+      <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Oui, <strong>Mind Master Formula Gold</strong> est 100 % vegan. Les autres formules (Green, Red, Extreme) et Night Master sont également végétaliennes, sauf indication contraire (les Capsules Super Omega contiennent de la gélatine et ne sont pas vegan).
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+          Qu'est-ce que le label SGS INSTITUT FRESENIUS ?
+        </button>
+      </h3>
+      <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          C'est l'un des <strong>labels de qualité les plus exigeants</strong> du secteur alimentaire. Il garantit des contrôles permanents — depuis les matières premières jusqu'au produit fini — y compris via des <strong>achats-tests anonymes</strong>. LR se soumet volontairement à ces audits rigoureux pour assurer une transparence totale.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+          Quels produits Mind Master conviennent aux enfants ?
+        </button>
+      </h3>
+      <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          <strong>✅ Adaptés aux enfants en âge scolaire et adolescents :</strong>
+          <ul class="mb-2">
+            <li>Mind Master Formula Green</li>
+            <li>Mind Master Formula Red</li>
+            <li>Mind Master Formula Gold</li>
+          </ul>
+          <strong>❌ Déconseillés aux enfants :</strong>
+          <ul class="mb-0">
+            <li><strong>Mind Master Extreme</strong> : contient 80 mg de caféine, déconseillé aux enfants, femmes enceintes et allaitantes</li>
+            <li><strong>Night Master</strong> : réservé aux adultes</li>
+            <li><strong>Capsules Super Omega</strong> : contient du gluten, à évaluer selon l'âge et les besoins</li>
+          </ul>
+          <p class="mt-2 mb-0 small text-muted">En cas de doute, consultez votre médecin traitant.</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+          Pourquoi Mind Master Gold est-il jaune orangé ?
+        </button>
+      </h3>
+      <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Sa couleur intense provient naturellement du <strong>curcuma</strong>, associé à des jus d'<strong>orange sanguine, melon et citron</strong> pour un goût fruité et rafraîchissant.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+          Mind Master Extreme contient-il de la caféine ?
+        </button>
+      </h3>
+      <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Oui, Mind Master Extreme contient <strong>80 mg de caféine naturelle</strong> issue du guarana par dose quotidienne. C'est pourquoi il est <strong>déconseillé aux enfants, femmes enceintes et allaitantes</strong>. À consommer sans eau, directement depuis le stick.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mb-2">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+          Les Capsules Super Omega contiennent-elles du gluten ?
+        </button>
+      </h3>
+      <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Oui, les Capsules Super Omega <strong>contiennent du gluten</strong> (fibres d'orge avec β-glucanes). Elles ne conviennent donc pas aux personnes intolérantes ou allergiques au gluten. Si vous avez un doute, consultez votre médecin.
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section class="section-white section-divider">
+  <div class="container">
+  <h2 class="section-title">Trouvez votre complément idéal</h2>
+  <div id="quiz" class="quiz-section">
+    <!-- Question 1 -->
+    <div id="q1" class="mb-4">
+      <h4>1. Comment vous sentez-vous en ce moment ?</h4>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q1" value="tired" id="q1a">
+        <label class="form-check-label" for="q1a">😴 Fatigué(e), je manque d'énergie au quotidien</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q1" value="sleep" id="q1b">
+        <label class="form-check-label" for="q1b">🌙 Je dors mal, je me réveille fatigué(e)</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q1" value="stress" id="q1c">
+        <label class="form-check-label" for="q1c">🧠 Stressé(e), débordé(e), difficile à me concentrer</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q1" value="heart" id="q1d">
+        <label class="form-check-label" for="q1d">❤️ Je veux prendre soin de ma santé cardiovasculaire</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q1" value="boost" id="q1e">
+        <label class="form-check-label" for="q1e">⚡ J'ai besoin d'un coup de boost ponctuel (sport, examen...)</label>
+      </div>
+      <button class="btn btn-secondary mt-3" onclick="nextQuestion(1)">Suivant</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div id="q2" class="mb-4 hidden">
+      <h4>2. Quel est votre rythme de vie ?</h4>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q2" value="active" id="q2a">
+        <label class="form-check-label" for="q2a">🏃 Très actif : sport, travail intense, multitâches</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q2" value="student" id="q2b">
+        <label class="form-check-label" for="q2b">📚 Étudiant(e) ou travail intellectuel demandant</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q2" value="balanced" id="q2c">
+        <label class="form-check-label" for="q2c">⚖️ Équilibré, mais parfois des moments intenses</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q2" value="senior" id="q2d">
+        <label class="form-check-label" for="q2d">🌿 Je privilégie le bien-être et la prévention santé</label>
+      </div>
+      <button class="btn btn-secondary mt-2" onclick="prevQuestion()">Précédent</button>
+      <button class="btn btn-secondary mt-2" onclick="nextQuestion(2)">Suivant</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div id="q3" class="mb-4 hidden">
+      <h4>3. Qu'est-ce qui vous motive à prendre un complément ?</h4>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q3" value="quality" id="q3a">
+        <label class="form-check-label" for="q3a">✨ La qualité premium et les certifications</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q3" value="natural" id="q3b">
+        <label class="form-check-label" for="q3b">🌱 Des ingrédients naturels et efficaces</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q3" value="practical" id="q3c">
+        <label class="form-check-label" for="q3c">⏱️ La praticité : rapide, nomade, sans contrainte</label>
+      </div>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="q3" value="specific" id="q3d">
+        <label class="form-check-label" for="q3d">🎯 Une action ciblée sur un besoin précis</label>
+      </div>
+      <button class="btn btn-secondary mt-2" onclick="prevQuestion()">Précédent</button>
+      <button class="btn btn-secondary mt-2" onclick="showResult()">Voir mon résultat</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="result-section hidden">
+    <h2 class="text-center mb-4">✅ Votre allié bien-être idéal :</h2>
+    <div id="result-content"></div>
+    <div class="text-center mt-4">
+      <button class="btn btn-sm btn-secondary mt-2" onclick="restartQuiz()">Refaire le quiz</button>
+    </div>
+  </div>
+
+  <div class="text-center mt-4 mb-4">
+    <small class="text-muted">
+      ℹ️ Les compléments alimentaires ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain. 
+      En cas de doute, consultez un professionnel de santé avant de consommer.
+    </small>
+  </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center text-md-start mt-5 py-4" style="background-color: #252D3B; color: white;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase mb-3" style="color: #C0B068;">À propos</h5>
+        <p class="mb-1"><strong>David Jacquemet</strong></p>
+        <p class="mb-1">Vendeur à Domicile Indépendant (VDI)</p>
+        <p class="mb-1">Partenaire LR Health & Beauty</p>
+        <p class="small mt-3" style="opacity: 0.8;">
+          Site personnel non officiel – Partenaire indépendant de la marque LR Health & Beauty GmbH
+        </p>
+      </div>
+      <div class="col-md-6">
+        <h5 class="text-uppercase mb-3" style="color: #C0B068;">Contact</h5>
+        <p class="mb-1">
+          📧 <a href="mailto:dcpjcontact@gmail.com" class="text-white text-decoration-none">dcpjcontact@gmail.com</a>
+        </p>
+        <p class="mb-1">📍 Basé en Nouvelle-Aquitaine, Lormont</p>
+        <p class="mb-0">
+          <a href="politique-confidentialite.html" class="text-white text-decoration-underline small">Politique de confidentialité</a>
+        </p>
+      </div>
+    </div>
+    <hr class="my-4" style="background-color: rgba(255,255,255,0.1);">
+    <div class="text-center">
+      <p class="mb-0 small">© 2025 David Jacquemet – Vendeur à Domicile Indépendant LR Health & Beauty</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function nextQuestion(step) {
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if (step === 1 && !q1) { alert("Veuillez choisir une réponse."); return; }
+    if (step === 2 && !q2) { alert("Veuillez choisir une réponse."); return; }
+
+    document.getElementById(`q${step}`).classList.add('hidden');
+    document.getElementById(`q${step + 1}`).classList.remove('hidden');
+  }
+
+  function prevQuestion() {
+    for (let i = 2; i <= 3; i++) {
+      if (!document.getElementById(`q${i}`).classList.contains('hidden')) {
+        document.getElementById(`q${i}`).classList.add('hidden');
+        document.getElementById(`q${i - 1}`).classList.remove('hidden');
+        break;
+      }
+    }
+  }
+
+  function getRecommendation(q1, q2, q3) {
+    if (q1 === 'sleep') return 'night_master';
+    if (q1 === 'heart' || (q2 === 'senior' && q3 === 'specific')) return 'omega';
+    if (q1 === 'boost') return 'extreme';
+    if (q1 === 'stress') return 'gold';
+    if (q1 === 'tired') {
+      if (q3 === 'practical') return 'extreme';
+      if (q2 === 'student') return 'green';
+      if (q2 === 'active') return 'red';
+      return 'gold';
+    }
+    return 'gold';
+  }
+
+  function showResult() {
+    const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+    const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+    const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+
+    if (!q1 || !q2 || !q3) {
+      alert("Veuillez répondre à toutes les questions.");
+      return;
+    }
+
+    const productKey = getRecommendation(q1, q2, q3);
+    const resultDiv = document.getElementById('result-content');
+    let html = '';
+
+    switch(productKey) {
+      case 'gold':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80940-4/mind_master_mind_master_formula_gold.jpg"
+                 alt="Mind Master Formula Gold" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">🧠 Mind Master Formula Gold</h3>
+              <p class="text-muted text-center mb-4">Votre soutien premium pour l'énergie, la performance et l'équilibre mental</p>
+
+              <ul class="mb-4">
+                <li><strong>100 % vegan</strong> – sans additifs artificiels</li>
+                <li><strong>Protège contre le stress oxydatif</strong> (vitamine E à 100 % NRV)</li>
+                <li><strong>Réduit fatigue & épuisement</strong> (B12 à 100 %, fer à 30 %, vitamine D à 300 % NRV)</li>
+                <li>Avec <strong>curcuma, thé blanc, aloe vera (33 %), coenzyme Q10, L-carnitine</strong></li>
+                <li>Goût fruité d'<strong>orange sanguine, melon et citron</strong></li>
+                <li>Certifié <strong>SGS INSTITUT FRESENIUS</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                LR LIFETAKT Mind Master Formula Gold est le complément alimentaire vegan premium pour réduire la fatigue, renforcer la clarté mentale et protéger les cellules contre le stress oxydatif. Formulé avec vitamine E (100% NRV), vitamine B12 (100% NRV), fer (30% NRV) et vitamine D (300% NRV), curcuma, coenzyme Q10, L-carnitine, thé blanc et aloe vera (33%), ce shot quotidien de 80 ml soutient le métabolisme énergétique, le système nerveux et la fonction psychique. Goût fruité d'orange sanguine, melon et citron. Certifié SGS INSTITUT FRESENIUS pour une qualité premium vérifiée par achats-tests cachés.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/mind_master_mind_master_formula_gold.html?productAlias=80940-4&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                Conseil : 80 ml/jour après un repas. Peut se boire pur ou dilué.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      case 'night_master':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/81110-98/night_master.jpg"
+                 alt="Night Master" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">🌙 Night Master</h3>
+              <p class="text-muted text-center mb-4">Le triple effet pour un sommeil réparateur</p>
+
+              <ul class="mb-4">
+                <li>Au <strong>safran (0,8 %), houblon (0,7 %) et L-tryptophane</strong></li>
+                <li><strong>Sans dépendance, sans sucre, sans gluten, sans lactose, végétalien</strong></li>
+                <li>Goût délicieux de <strong>cerise</strong></li>
+                <li>Contribue au <strong>fonctionnement normal du système nerveux</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                LR LIFETAKT Night Master est la boisson naturelle pour retrouver un sommeil réparateur avec un triple effet unique : s'endormir plus vite, dormir profondément et se réveiller en pleine forme. Formulé avec safran (0,8%), houblon (0,7%) et L-tryptophane, ce complément agit sur le système nerveux (magnésium, thiamine, niacine, B6, B12) et la fonction cognitive (zinc). 30 sticks mensuels, sans dépendance, sans sucre, sans gluten, sans lactose, 100% végétalien. Goût délicieux de cerise. Peut être bu après brossage des dents. 78% des Français dorment mal – Night Master est votre solution naturelle.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/night_master.html?productAlias=81110-98&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                Conseil : 1 stick dilué dans 100 ml d'eau, 30 min avant le coucher.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      case 'omega':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80338-699/capsules_super_omega.jpg"
+                 alt="Capsules Super Omega" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">❤️ Capsules Super Omega</h3>
+              <p class="text-muted text-center mb-4">Pour un cœur fort et un cerveau en pleine forme</p>
+
+              <ul class="mb-4">
+                <li><strong>1260 mg d'oméga-3/jour</strong> (630 mg EPA + 420 mg DHA)</li>
+                <li>Contribue à une <strong>fonction cardiaque normale</strong> (EFSA)</li>
+                <li>Avec <strong>huile d'onagre et fibres d'orge (β-glucanes)</strong></li>
+                <li>Poissons sauvages – <strong>certifiés Friend of the Sea</strong></li>
+                <li>⚠️ <strong>Contient du gluten</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                Les Capsules Super Omega de LR fournissent 1260 mg d'oméga-3 par jour (630 mg EPA + 420 mg DHA) pour soutenir la fonction cardiaque normale et cognitive. Formulées avec huile de poisson sauvage (anchois, sardines, maquereaux), huile d'onagre et fibres d'orge avec β-glucanes (113 mg), elles sont certifiées Friend of the Sea pour une pêche durable et responsable. Recommandées par l'EFSA (Autorité européenne de sécurité des aliments) : 250 mg de DHA/jour pour le cœur. 60 gélules. ⚠️ Contiennent du gluten – ne convient pas aux intolérants.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/capsules_super_omega.html?productAlias=80338-699&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                Conseil : 3 gélules/jour avec un repas. Ne convient pas aux intolérants au gluten.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      case 'extreme':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80980-398/mind_master_extreme.jpg"
+                 alt="Mind Master Extreme" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">⚡ Mind Master Extreme</h3>
+              <p class="text-muted text-center mb-4">Le coup de fouet express – sans eau, sans sucre</p>
+
+              <ul class="mb-4">
+                <li><strong>80 mg de caféine naturelle</strong> (guarana)</li>
+                <li>Vitamines B6, B12, thiamine – réduisent la fatigue</li>
+                <li>Avec <strong>taurine, BCAA, aloe vera, vitamines C, D, E</strong></li>
+                <li><strong>Sans sucre</strong> – édulcoré au xylitol et stévia</li>
+                <li>⚠️ <strong>Déconseillé aux femmes enceintes/allaitantes et aux enfants</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                Mind Master Extreme de LR est le booster express à emporter pour performances intellectuelles et physiques. Ce stick sans eau contient 80 mg de caféine naturelle (guarana) pour augmenter attention, concentration et endurance, vitamines B (B6, B12, thiamine) pour la fonction psychique normale, taurine, BCAA (leucine, isoleucine, valine), coenzyme Q10, aloe vera, vitamines C, D et E. Sans sucre (édulcoré xylitol & stévia). 14 sticks pratiques. Idéal avant examen, entraînement ou présentation. ⚠️ 80 mg caféine/dose : déconseillé aux enfants, femmes enceintes et allaitantes.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/mind_master_extreme.html?productAlias=80980-398&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                1 stick = dose quotidienne. Ne pas dépasser.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      case 'red':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80950-604/lr_lifetakt_mind_master_formula_red.jpg"
+                 alt="Mind Master Formula Red" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">🧃 Mind Master Formula Red</h3>
+              <p class="text-muted text-center mb-4">Antioxydants puissants au jus de raisin noir</p>
+
+              <ul class="mb-4">
+                <li>Avec <strong>extrait de pépins de raisin, resvératrol, thé vert</strong></li>
+                <li>Goût de <strong>raisin noir, légèrement amère</strong>, sucré à la <strong>stévia</strong></li>
+                <li>Contient <strong>aloe vera (36 %)</strong>, fer, vitamines B, vitamine E</li>
+                <li>Certifié <strong>SGS INSTITUT FRESENIUS</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                Mind Master Formula Red de LR est le complément antioxydant puissant pour modes de vie actifs. À base de jus de raisin noir, extrait de pépins de raisin, resvératrol (peau de raisin & renouée) et thé vert, il protège les cellules contre le stress oxydatif (vitamine E - 100% NRV) et réduit la fatigue (vitamine B12, fer). Soutient le métabolisme énergétique, le système nerveux et la fonction cognitive. Contient 36% d'aloe vera, L-carnitine, coenzyme Q10. Goût fruité de raisin légèrement amer, sucré à la stévia. 80 ml/jour. Certifié SGS INSTITUT FRESENIUS.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/lr_lifetakt_mind_master_formula_red.html?productAlias=80950-604&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                Conseil : 80 ml/jour après un repas. Secouer avant usage. À conserver au frais après ouverture.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      case 'green':
+        html = `
+          <div class="card card-product shadow-sm border-0">
+            <img src="https://cdn.lrworld.com/images_cms/images/product/300x405/80900-604/lr_lifetakt_mind_master_formula_green.jpg"
+                 alt="Mind Master Formula Green" class="result-product-img">
+            <div class="card-body px-4">
+              <h3 class="card-title text-center mb-2">🍃 Mind Master Formula Green</h3>
+              <p class="text-muted text-center mb-4">Énergie durable au thé vert et à la chlorophylle</p>
+
+              <ul class="mb-4">
+                <li>Avec <strong>thé vert, renouée (resvératrol), chlorophylle</strong></li>
+                <li>Goût <strong>légèrement amère, frais</strong>, sucré à la <strong>stévia</strong></li>
+                <li>Couleur verte naturelle due à la <strong>chlorophylle</strong></li>
+                <li>Contient <strong>aloe vera (36 %)</strong>, fer, vitamines B, vitamine E</li>
+                <li>Certifié <strong>SGS INSTITUT FRESENIUS</strong></li>
+              </ul>
+
+              <p class="mb-4">
+                Mind Master Formula Green de LR est le grand classique vert pour une énergie durable. Formulé avec thé vert, renouée (resvératrol), chlorophylle (couleur verte naturelle), il soutient le métabolisme énergétique, le système nerveux et la fonction cognitive. Protège contre le stress oxydatif (vitamine E) et réduit la fatigue (vitamine B12, fer). Contient 36% d'aloe vera, L-carnitine, coenzyme Q10. Goût frais légèrement amer, sucré à la stévia. 80 ml/jour. Adapté aux enfants scolarisés et adolescents. Certifié SGS INSTITUT FRESENIUS.
+              </p>
+
+              <div class="d-grid">
+                <a href="https://shop.lrworld.com/product/fr/fr/lr_lifetakt_mind_master_formula_green.html?productAlias=80900-604&PHP=mo81%2Fte47iuN5AvnyNKJrw%3D%3D" 
+                   target="_blank" 
+                   class="btn btn-primary py-2">Voir le produit</a>
+              </div>
+
+              <p class="mt-3 mb-0 text-muted small text-center">
+                Conseil : 80 ml/jour après un repas. Secouer avant usage. À conserver au frais après ouverture.
+              </p>
+            </div>
+          </div>
+        `;
+        break;
+
+      default:
+        html = `<p>Une erreur s'est produite. Veuillez réessayer.</p>`;
+    }
+
+    resultDiv.innerHTML = html;
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+  }
+
+  function restartQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    document.getElementById('q1').classList.remove('hidden');
+    document.getElementById('q2').classList.add('hidden');
+    document.getElementById('q3').classList.add('hidden');
+  }
+</script>
+
+</body>
+</html>
